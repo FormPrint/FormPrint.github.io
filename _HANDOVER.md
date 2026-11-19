@@ -7,10 +7,9 @@
 做完後把下面的勾勾打上，再 commit 並 push。
 
 - [ ] **1. 檢查 `~/.ssh/config` 開頭有沒有 BOM**
-  ```bash
-  head -c 3 ~/.ssh/config | od -c
-  ```
-  如果輸出是 `357 273 277`，表示有 BOM，請改用 VS Code 打開，存成 `UTF-8`（不是 `UTF-8 with BOM`）。
+  - Git Bash：`head -c 3 ~/.ssh/config | od -c`（輸出 `357 273 277` 代表有 BOM）
+  - PowerShell：`$b=[IO.File]::ReadAllBytes("$HOME\.ssh\config"); "BOM=$($b[0]-eq 0xEF -and $b[1]-eq 0xBB -and $b[2]-eq 0xBF)"`
+  - 若有 BOM，改用 VS Code 另存為 `UTF-8`（不要 `UTF-8 with BOM`）。
 - [ ] **2. 確認 config 裡有 `Host github-account2`**，內容請照下面的「SSH 設定」一節。
 - [ ] **3. 確認金鑰檔案存在：** `~/.ssh/id_rsa_account2`
 - [ ] **4. 測試連線：** `ssh -T git@github-account2`，看到 `Hi FormPrint!` 就代表正常。
